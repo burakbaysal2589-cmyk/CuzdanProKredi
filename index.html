@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>CüzdanPro - Kredi Kartı & Gelir Takip</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet" />
   <script>
     tailwind.config = {
@@ -42,6 +41,24 @@
   </header>
 
   <main class="max-w-7xl mx-auto px-4 py-6 space-y-6">
+
+    <!-- Hesap ve bulut eşitleme -->
+    <section class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 class="font-semibold text-base">Bulut Eşitleme</h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Aynı hesapla giriş yaparak kayıtlarına diğer cihazlarından da ulaşabilirsin.</p>
+        </div>
+        <button id="logoutBtn" type="button" class="hidden px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 text-sm">Çıkış Yap</button>
+      </div>
+      <form id="authForm" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 mt-4">
+        <input id="authEmail" type="email" required autocomplete="email" placeholder="E-posta adresin" class="px-3 py-2 rounded-lg text-sm bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700" />
+        <input id="authPassword" type="password" required minlength="6" autocomplete="current-password" placeholder="Şifre (en az 6 karakter)" class="px-3 py-2 rounded-lg text-sm bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700" />
+        <button id="loginBtn" type="submit" class="px-3 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-medium">Giriş Yap</button>
+        <button id="registerBtn" type="button" class="px-3 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-medium">Hesap Oluştur</button>
+      </form>
+      <p id="authMessage" class="text-xs text-slate-500 dark:text-slate-400 mt-3" role="status">Bulut eşitleme için giriş yap veya hesap oluştur.</p>
+    </section>
     <!-- Özet Kartları -->
     <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
       <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm">
@@ -61,22 +78,6 @@
         <p id="limitUsageText" class="text-2xl font-bold mt-1">%0</p>
         <div class="w-full h-2 bg-slate-200 dark:bg-slate-800 rounded-full mt-2 overflow-hidden">
           <div id="limitUsageBar" class="h-full bg-indigo-500 transition-all" style="width: 0%"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Grafikler -->
-    <section class="grid grid-cols-1 lg:grid-cols-3 gap-4">
-      <div class="lg:col-span-2 bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm">
-        <h2 class="font-semibold text-sm mb-3">Gelir / Harcama Karşılaştırması</h2>
-        <div class="h-64">
-          <canvas id="barChart"></canvas>
-        </div>
-      </div>
-      <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm">
-        <h2 class="font-semibold text-sm mb-3">Harcama Kategorileri</h2>
-        <div class="h-64 flex items-center justify-center">
-          <canvas id="doughnutChart"></canvas>
         </div>
       </div>
     </section>
@@ -201,9 +202,10 @@
     </div>
   </div>
 
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
   <script>
-    let barChart = null;
-    let doughnutChart = null;
     let state = { cards: [], transactions: [] };
 
     try {
@@ -217,10 +219,34 @@
 
     const fmt = (n) => new Intl.NumberFormat('tr-TR', { style: 'currency', currency: 'TRY' }).format(n || 0);
 
-    function saveData() {
+    let currentUser = null;
+    let unsubscribeCloud = null;
+    let applyingRemoteData = false;
+    let cloudReady = false;
+
+    function setStatus(message) {
+      const el = document.getElementById('syncStatus');
+      if (el) el.textContent = message;
+      const msg = document.getElementById('authMessage');
+      if (msg) msg.textContent = message;
+    }
+
+    async function saveData() {
       try {
         localStorage.setItem('cuzdanpro_local', JSON.stringify(state));
       } catch (e) {}
+      if (!currentUser || !cloudReady || applyingRemoteData) return;
+      try {
+        await db.collection('users').doc(currentUser.uid).set({
+          cards: state.cards,
+          transactions: state.transactions,
+          updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+        }, { merge: true });
+        setStatus('Buluta kaydedildi ✓');
+      } catch (error) {
+        console.error('Bulut kaydetme hatası:', error);
+        setStatus('Bulut kaydı başarısız: ' + (error.message || 'izinleri kontrol et'));
+      }
     }
 
     const openModal = (id) => document.getElementById(id).classList.remove('hidden');
@@ -228,7 +254,6 @@
 
     document.getElementById('themeToggle').addEventListener('click', () => {
       document.documentElement.classList.toggle('dark');
-      renderCharts();
     });
 
     document.querySelectorAll('[data-close]').forEach((btn) => {
@@ -307,7 +332,6 @@
 
       renderCards();
       renderTransactions();
-      renderCharts();
     }
 
     function renderCards() {
@@ -411,58 +435,121 @@
       });
     }
 
-    function renderCharts() {
-      if (typeof Chart === 'undefined') return;
-      const isDark = document.documentElement.classList.contains('dark');
-      const textColor = isDark ? '#cbd5e1' : '#334155';
 
-      const income = state.transactions.filter((t) => t.type === 'income').reduce((a, b) => a + b.amount, 0);
-      const expense = state.transactions.filter((t) => t.type === 'expense').reduce((a, b) => a + b.amount, 0);
+    // Firebase bağlantısı: aynı hesapla farklı cihazlarda eşitleme.
+    const firebaseConfig = {
+      apiKey: "AIzaSyD1fI8BtL2Md-Tm-ADzfB35fHu-_J4Yzu4",
+      authDomain: "cuzdanprokredi.firebaseapp.com",
+      projectId: "cuzdanprokredi",
+      storageBucket: "cuzdanprokredi.firebasestorage.app",
+      messagingSenderId: "660699481434",
+      appId: "1:660699481434:web:9235457d3ec564f06f9f63"
+    };
 
-      if (barChart) barChart.destroy();
-      barChart = new Chart(document.getElementById('barChart'), {
-        type: 'bar',
-        data: {
-          labels: ['Toplam Gelir', 'Toplam Harcama'],
-          datasets: [{
-            data: [income, expense],
-            backgroundColor: ['#10b981', '#f43f5e'],
-            borderRadius: 8
-          }]
-        },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          plugins: { legend: { display: false } },
-          scales: {
-            x: { ticks: { color: textColor }, grid: { display: false } },
-            y: { ticks: { color: textColor }, grid: { color: isDark ? '#1e293b' : '#e2e8f0' } }
-          }
+    firebase.initializeApp(firebaseConfig);
+    const auth = firebase.auth();
+    const db = firebase.firestore();
+
+    async function loadCloudData(user) {
+      cloudReady = false;
+      applyingRemoteData = true;
+      setStatus('Bulut kayıtları kontrol ediliyor...');
+      const docRef = db.collection('users').doc(user.uid);
+      try {
+        const snapshot = await docRef.get();
+        if (snapshot.exists) {
+          const remote = snapshot.data() || {};
+          state.cards = Array.isArray(remote.cards) ? remote.cards : [];
+          state.transactions = Array.isArray(remote.transactions) ? remote.transactions : [];
+          localStorage.setItem('cuzdanpro_local', JSON.stringify(state));
+        } else {
+          // Bu hesapta henüz bulut kaydı yoksa bu cihazdaki kayıtları ilk kez yükle.
+          await docRef.set({
+            cards: state.cards,
+            transactions: state.transactions,
+            updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+          });
         }
-      });
-
-      const catMap = {};
-      state.transactions.filter((t) => t.type === 'expense').forEach((t) => {
-        catMap[t.category] = (catMap[t.category] || 0) + t.amount;
-      });
-
-      if (doughnutChart) doughnutChart.destroy();
-      doughnutChart = new Chart(document.getElementById('doughnutChart'), {
-        type: 'doughnut',
-        data: {
-          labels: Object.keys(catMap).length ? Object.keys(catMap) : ['Veri Yok'],
-          datasets: [{
-            data: Object.keys(catMap).length ? Object.values(catMap) : [1],
-            backgroundColor: ['#6366f1', '#f43f5e', '#f59e0b', '#10b981', '#06b6d4', '#a855f7', '#64748b']
-          }]
-        },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          plugins: { legend: { position: 'bottom', labels: { color: textColor, boxWidth: 12 } } }
-        }
-      });
+        renderAll();
+        applyingRemoteData = false;
+        cloudReady = true;
+        setStatus('Bulut eşitleme açık ✓');
+        if (unsubscribeCloud) unsubscribeCloud();
+        unsubscribeCloud = docRef.onSnapshot((snap) => {
+          if (!snap.exists || !cloudReady) return;
+          const remote = snap.data() || {};
+          applyingRemoteData = true;
+          state.cards = Array.isArray(remote.cards) ? remote.cards : [];
+          state.transactions = Array.isArray(remote.transactions) ? remote.transactions : [];
+          try { localStorage.setItem('cuzdanpro_local', JSON.stringify(state)); } catch (e) {}
+          renderAll();
+          applyingRemoteData = false;
+          const status = document.getElementById('syncStatus');
+          if (status) status.textContent = 'Bulut eşitleme açık ✓';
+        }, (error) => {
+          console.error('Canlı eşitleme hatası:', error);
+          setStatus('Eşitleme hatası: ' + error.message);
+        });
+      } catch (error) {
+        applyingRemoteData = false;
+        cloudReady = false;
+        console.error('Bulut yükleme hatası:', error);
+        setStatus('Firebase ayarlarını kontrol et: ' + (error.message || 'bağlantı kurulamadı'));
+      }
     }
+
+    document.getElementById('authForm').addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const email = document.getElementById('authEmail').value.trim();
+      const password = document.getElementById('authPassword').value;
+      setStatus('Giriş yapılıyor...');
+      try {
+        await auth.signInWithEmailAndPassword(email, password);
+      } catch (error) {
+        setStatus(error.message || 'Giriş başarısız.');
+      }
+    });
+
+    document.getElementById('registerBtn').addEventListener('click', async () => {
+      const email = document.getElementById('authEmail').value.trim();
+      const password = document.getElementById('authPassword').value;
+      if (!email || password.length < 6) {
+        setStatus('Hesap oluşturmak için e-posta ve en az 6 karakterli şifre gir.');
+        return;
+      }
+      setStatus('Hesap oluşturuluyor...');
+      try {
+        await auth.createUserWithEmailAndPassword(email, password);
+        setStatus('Hesap oluşturuldu ve giriş yapıldı ✓');
+      } catch (error) {
+        setStatus(error.message || 'Hesap oluşturulamadı.');
+      }
+    });
+
+    document.getElementById('logoutBtn').addEventListener('click', async () => {
+      await auth.signOut();
+    });
+
+    auth.onAuthStateChanged(async (user) => {
+      currentUser = user;
+      cloudReady = false;
+      if (unsubscribeCloud) {
+        unsubscribeCloud();
+        unsubscribeCloud = null;
+      }
+      const logout = document.getElementById('logoutBtn');
+      const form = document.getElementById('authForm');
+      if (user) {
+        form.classList.add('hidden');
+        logout.classList.remove('hidden');
+        setStatus('Hesap bağlandı: ' + user.email);
+        await loadCloudData(user);
+      } else {
+        form.classList.remove('hidden');
+        logout.classList.add('hidden');
+        setStatus('Bulut eşitleme için giriş yap veya hesap oluştur.');
+      }
+    });
 
     renderAll();
   </script>
