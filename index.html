@@ -44,20 +44,20 @@
       </div>
 
       <div class="flex items-center gap-2">
-        <button id="themeToggle" class="p-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800" title="Tema Değiştir">
+        <button id="themeToggle" type="button" class="p-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800" title="Tema Değiştir">
           <i class="fa-solid fa-moon dark:hidden"></i>
           <i class="fa-solid fa-sun hidden dark:inline text-amber-400"></i>
         </button>
 
         <div id="authArea" class="flex items-center gap-2">
-          <button id="loginBtn" class="px-3.5 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-medium flex items-center gap-2 shadow-sm">
+          <button id="loginBtn" type="button" class="px-3.5 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-medium flex items-center gap-2 shadow-sm cursor-pointer">
             <i class="fa-brands fa-google"></i>
             <span>Google ile Giriş</span>
           </button>
           <div id="userProfile" class="hidden items-center gap-2 bg-slate-100 dark:bg-slate-800 px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700">
             <img id="userAvatar" src="" alt="Profil" class="w-7 h-7 rounded-full object-cover" />
             <span id="userName" class="text-xs font-medium hidden sm:inline max-w-[120px] truncate"></span>
-            <button id="logoutBtn" class="text-xs text-rose-500 hover:text-rose-600 font-medium pl-2 border-l border-slate-300 dark:border-slate-600">Çıkış</button>
+            <button id="logoutBtn" type="button" class="text-xs text-rose-500 hover:text-rose-600 font-medium pl-2 border-l border-slate-300 dark:border-slate-600 cursor-pointer">Çıkış</button>
           </div>
         </div>
       </div>
@@ -117,7 +117,7 @@
     <section class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm">
       <div class="flex items-center justify-between mb-4">
         <h2 class="font-semibold text-base">Kredi Kartlarım</h2>
-        <button id="openCardModalBtn" class="px-3 py-1.5 rounded-lg bg-slate-900 dark:bg-indigo-600 text-white text-xs font-medium hover:opacity-90">
+        <button id="openCardModalBtn" type="button" class="px-3 py-1.5 rounded-lg bg-slate-900 dark:bg-indigo-600 text-white text-xs font-medium hover:opacity-90 cursor-pointer">
           <i class="fa-solid fa-plus mr-1"></i> Kart Ekle
         </button>
       </div>
@@ -129,10 +129,10 @@
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
         <h2 class="font-semibold text-base">İşlem Geçmişi</h2>
         <div class="flex flex-wrap gap-2">
-          <button id="addExpenseBtn" class="px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-medium">
+          <button id="addExpenseBtn" type="button" class="px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-medium cursor-pointer">
             <i class="fa-solid fa-minus mr-1"></i> Harcama Ekle
           </button>
-          <button id="addIncomeBtn" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-medium">
+          <button id="addIncomeBtn" type="button" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-medium cursor-pointer">
             <i class="fa-solid fa-plus mr-1"></i> Gelir Ekle
           </button>
         </div>
@@ -174,7 +174,7 @@
     <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-md w-full p-5 border border-slate-200 dark:border-slate-800 space-y-4">
       <div class="flex items-center justify-between">
         <h3 class="font-bold text-base">Yeni Kredi Kartı Ekle</h3>
-        <button data-close="cardModal" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark"></i></button>
+        <button data-close="cardModal" type="button" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark"></i></button>
       </div>
       <form id="cardForm" class="space-y-3">
         <input id="cardName" required type="text" placeholder="Kart Adı (ör. Bonus Gold)" class="w-full px-3 py-2 rounded-lg text-sm bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700" />
@@ -200,7 +200,7 @@
     <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-md w-full p-5 border border-slate-200 dark:border-slate-800 space-y-4">
       <div class="flex items-center justify-between">
         <h3 id="txModalTitle" class="font-bold text-base">İşlem Ekle</h3>
-        <button data-close="txModal" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark"></i></button>
+        <button data-close="txModal" type="button" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark"></i></button>
       </div>
       <form id="txForm" class="space-y-3">
         <input type="hidden" id="txType" value="expense" />
@@ -222,4 +222,372 @@
           <select id="txInstallments" class="w-full px-3 py-2 rounded-lg text-sm bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
             <option value="1">Tek Çekim</option>
             <option value="2">2 Taksit</option>
-            <option value
+            <option value="3">3 Taksit</option>
+            <option value="6">6 Taksit</option>
+            <option value="9">9 Taksit</option>
+            <option value="12">12 Taksit</option>
+          </select>
+        </div>
+        <button type="submit" class="w-full py-2.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-medium">Kaydet</button>
+      </form>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getAuth,
+      GoogleAuthProvider,
+      signInWithPopup,
+      signInWithRedirect,
+      getRedirectResult,
+      signOut,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyD1fI8BtL2Md-Tm-ADzfB35fHu-_J4Yzu4",
+      authDomain: "cuzdanprokredi.firebaseapp.com",
+      projectId: "cuzdanprokredi",
+      storageBucket: "cuzdanprokredi.firebasestorage.app",
+      messagingSenderId: "660699481434",
+      appId: "1:660699481434:web:9235457d3ec564f06f9f63"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+    const provider = new GoogleAuthProvider();
+
+    let currentUser = null;
+    let unsubFirestore = null;
+    let barChart = null;
+    let doughnutChart = null;
+
+    let state = {
+      cards: [],
+      transactions: []
+    };
+
+    const fmt = (n) => new Intl.NumberFormat('tr-TR', { style: 'currency', currency: 'TRY' }).format(n || 0);
+
+    document.getElementById('themeToggle').addEventListener('click', () => {
+      document.documentElement.classList.toggle('dark');
+      renderCharts();
+    });
+
+    const openModal = (id) => document.getElementById(id).classList.remove('hidden');
+    const closeModal = (id) => document.getElementById(id).classList.add('hidden');
+    document.querySelectorAll('[data-close]').forEach(btn => {
+      btn.addEventListener('click', () => closeModal(btn.dataset.close));
+    });
+
+    document.getElementById('openCardModalBtn').addEventListener('click', () => openModal('cardModal'));
+    document.getElementById('addExpenseBtn').addEventListener('click', () => {
+      document.getElementById('txType').value = 'expense';
+      document.getElementById('txModalTitle').textContent = 'Kredi Kartı Harcaması Ekle';
+      document.getElementById('txCardWrap').classList.remove('hidden');
+      document.getElementById('txDate').value = new Date().toISOString().split('T')[0];
+      openModal('txModal');
+    });
+    document.getElementById('addIncomeBtn').addEventListener('click', () => {
+      document.getElementById('txType').value = 'income';
+      document.getElementById('txModalTitle').textContent = 'Gelir Ekle';
+      document.getElementById('txCardWrap').classList.add('hidden');
+      document.getElementById('txCategory').value = 'Maaş / Gelir';
+      document.getElementById('txDate').value = new Date().toISOString().split('T')[0];
+      openModal('txModal');
+    });
+
+    getRedirectResult(auth).catch((err) => {
+      console.error('Redirect giriş hatası:', err);
+      alert('Giriş yönlendirme hatası: ' + err.message);
+    });
+
+    document.getElementById('loginBtn').addEventListener('click', async () => {
+      const btn = document.getElementById('loginBtn');
+      const origHtml = btn.innerHTML;
+      btn.disabled = true;
+      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i><span>Bağlanıyor...</span>';
+      try {
+        await signInWithPopup(auth, provider);
+      } catch (err) {
+        console.warn('Popup başarısız, redirect deneniyor:', err.code || err.message);
+        try {
+          await signInWithRedirect(auth, provider);
+        } catch (redErr) {
+          alert('Giriş başlatılamadı: ' + (redErr.message || err.message));
+          btn.disabled = false;
+          btn.innerHTML = origHtml;
+        }
+      }
+    });
+
+    document.getElementById('logoutBtn').addEventListener('click', async () => {
+      await signOut(auth);
+    });
+
+    async function saveData() {
+      if (currentUser) {
+        document.getElementById('syncStatus').textContent = 'Kaydediliyor...';
+        await setDoc(doc(db, 'users', currentUser.uid, 'appData', 'wallet'), state);
+        document.getElementById('syncStatus').textContent = 'Buluta Senkronize';
+      } else {
+        localStorage.setItem('cuzdanpro_local', JSON.stringify(state));
+      }
+    }
+
+    onAuthStateChanged(auth, (user) => {
+      currentUser = user;
+      const loginBtn = document.getElementById('loginBtn');
+      loginBtn.disabled = false;
+      loginBtn.innerHTML = '<i class="fa-brands fa-google"></i><span>Google ile Giriş</span>';
+
+      if (unsubFirestore) {
+        unsubFirestore();
+        unsubFirestore = null;
+      }
+
+      if (user) {
+        loginBtn.classList.add('hidden');
+        document.getElementById('userProfile').classList.remove('hidden');
+        document.getElementById('userProfile').classList.add('flex');
+        document.getElementById('userAvatar').src = user.photoURL || 'https://via.placeholder.com/40';
+        document.getElementById('userName').textContent = user.displayName || user.email;
+        document.getElementById('syncStatus').textContent = 'Buluta Bağlı';
+        document.getElementById('guestBanner').classList.add('hidden');
+
+        unsubFirestore = onSnapshot(doc(db, 'users', user.uid, 'appData', 'wallet'), (snap) => {
+          if (snap.exists()) {
+            state = snap.data();
+            state.cards = state.cards || [];
+            state.transactions = state.transactions || [];
+          } else {
+            state = { cards: [], transactions: [] };
+          }
+          renderAll();
+        });
+      } else {
+        loginBtn.classList.remove('hidden');
+        document.getElementById('userProfile').classList.add('hidden');
+        document.getElementById('userProfile').classList.remove('flex');
+        document.getElementById('guestBanner').classList.remove('hidden');
+        document.getElementById('syncStatus').textContent = 'Çevrimdışı Önizleme';
+        const saved = localStorage.getItem('cuzdanpro_local');
+        state = saved ? JSON.parse(saved) : { cards: [], transactions: [] };
+        renderAll();
+      }
+    });
+
+    document.getElementById('cardForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      state.cards.push({
+        id: 'card_' + Date.now(),
+        name: document.getElementById('cardName').value.trim(),
+        limit: parseFloat(document.getElementById('cardLimit').value) || 0,
+        cutoff: document.getElementById('cardCutoff').value || '-',
+        due: document.getElementById('cardDue').value || '-',
+        color: document.getElementById('cardColor').value
+      });
+      e.target.reset();
+      closeModal('cardModal');
+      renderAll();
+      await saveData();
+    });
+
+    document.getElementById('txForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const type = document.getElementById('txType').value;
+      state.transactions.unshift({
+        id: 'tx_' + Date.now(),
+        type,
+        desc: document.getElementById('txDesc').value.trim(),
+        amount: parseFloat(document.getElementById('txAmount').value) || 0,
+        date: document.getElementById('txDate').value,
+        category: document.getElementById('txCategory').value,
+        cardId: type === 'expense' ? document.getElementById('txCard').value : '',
+        installments: type === 'expense' ? parseInt(document.getElementById('txInstallments').value, 10) : 1
+      });
+      e.target.reset();
+      closeModal('txModal');
+      renderAll();
+      await saveData();
+    });
+
+    ['searchInput', 'typeFilter', 'cardFilter'].forEach(id => {
+      document.getElementById(id).addEventListener('input', renderTransactions);
+    });
+
+    function renderAll() {
+      const totalIncome = state.transactions.filter(t => t.type === 'income').reduce((a, b) => a + b.amount, 0);
+      const totalExpense = state.transactions.filter(t => t.type === 'expense').reduce((a, b) => a + b.amount, 0);
+      const totalLimit = state.cards.reduce((a, b) => a + b.limit, 0);
+      const usagePct = totalLimit > 0 ? Math.min(100, Math.round((totalExpense / totalLimit) * 100)) : 0;
+
+      document.getElementById('totalIncome').textContent = fmt(totalIncome);
+      document.getElementById('totalExpense').textContent = fmt(totalExpense);
+      document.getElementById('netBalance').textContent = fmt(totalIncome - totalExpense);
+      document.getElementById('limitUsageText').textContent = '%' + usagePct;
+      document.getElementById('limitUsageBar').style.width = usagePct + '%';
+
+      renderCards();
+      renderTransactions();
+      renderCharts();
+    }
+
+    function renderCards() {
+      const grid = document.getElementById('cardsGrid');
+      const cardSelect = document.getElementById('txCard');
+      const cardFilter = document.getElementById('cardFilter');
+
+      cardSelect.innerHTML = state.cards.length
+        ? state.cards.map(c => `<option value="${c.id}">${c.name}</option>`).join('')
+        : `<option value="">Önce kart ekle (Opsiyonel)</option>`;
+
+      const currentFilter = cardFilter.value;
+      cardFilter.innerHTML = `<option value="all">Tüm Kartlar</option>` +
+        state.cards.map(c => `<option value="${c.id}">${c.name}</option>`).join('');
+      cardFilter.value = currentFilter || 'all';
+
+      if (!state.cards.length) {
+        grid.innerHTML = `<p class="text-sm text-slate-500 col-span-full">Henüz kredi kartı eklemedin. Sağ üstteki "Kart Ekle" butonuyla başlayabilirsin.</p>`;
+        return;
+      }
+
+      grid.innerHTML = state.cards.map(c => {
+        const spent = state.transactions.filter(t => t.type === 'expense' && t.cardId === c.id).reduce((a, b) => a + b.amount, 0);
+        const pct = c.limit > 0 ? Math.min(100, Math.round((spent / c.limit) * 100)) : 0;
+        return `
+          <div class="rounded-2xl p-4 text-white bg-gradient-to-br ${c.color} shadow-md relative">
+            <button data-del-card="${c.id}" type="button" class="absolute top-3 right-3 text-white/70 hover:text-white text-xs" title="Kartı Sil">
+              <i class="fa-solid fa-trash"></i>
+            </button>
+            <p class="text-xs opacity-80">Kredi Kartı</p>
+            <h3 class="font-bold text-lg mt-0.5">${c.name}</h3>
+            <div class="mt-4 flex justify-between text-xs opacity-90">
+              <span>Harcama: ${fmt(spent)}</span>
+              <span>Limit: ${fmt(c.limit)}</span>
+            </div>
+            <div class="w-full h-1.5 bg-white/30 rounded-full mt-1.5 overflow-hidden">
+              <div class="h-full bg-white" style="width:${pct}%"></div>
+            </div>
+            <div class="mt-3 flex justify-between text-[11px] opacity-80">
+              <span>Kesim: Her ayın ${c.cutoff}. günü</span>
+              <span>Son Ödeme: ${c.due}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('[data-del-card]').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          state.cards = state.cards.filter(c => c.id !== btn.dataset.delCard);
+          renderAll();
+          await saveData();
+        });
+      });
+    }
+
+    function renderTransactions() {
+      const q = document.getElementById('searchInput').value.toLowerCase();
+      const type = document.getElementById('typeFilter').value;
+      const cardId = document.getElementById('cardFilter').value;
+      const tbody = document.getElementById('txTableBody');
+
+      const filtered = state.transactions.filter(t => {
+        if (type !== 'all' && t.type !== type) return false;
+        if (cardId !== 'all' && t.cardId !== cardId) return false;
+        if (q && !t.desc.toLowerCase().includes(q) && !t.category.toLowerCase().includes(q)) return false;
+        return true;
+      });
+
+      if (!filtered.length) {
+        tbody.innerHTML = `<tr><td colspan="6" class="py-6 text-center text-slate-500">Kayıt bulunamadı.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(t => {
+        const card = state.cards.find(c => c.id === t.cardId);
+        const inst = t.installments > 1 ? ` <span class="text-[11px] text-slate-400">(${t.installments} taksit)</span>` : '';
+        return `
+          <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+            <td class="py-2.5 pr-3 whitespace-nowrap text-xs text-slate-500">${t.date}</td>
+            <td class="py-2.5 pr-3 font-medium">${t.desc}${inst}</td>
+            <td class="py-2.5 pr-3 text-xs">${t.category}</td>
+            <td class="py-2.5 pr-3 text-xs">${t.type === 'expense' ? (card ? card.name : '-') : 'Hesap'}</td>
+            <td class="py-2.5 pr-3 text-right font-semibold ${t.type === 'income' ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}">
+              ${t.type === 'income' ? '+' : '-'}${fmt(t.amount)}
+            </td>
+            <td class="py-2.5 text-right">
+              <button data-del-tx="${t.id}" type="button" class="text-slate-400 hover:text-rose-500">
+                <i class="fa-solid fa-trash"></i>
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      tbody.querySelectorAll('[data-del-tx]').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          state.transactions = state.transactions.filter(t => t.id !== btn.dataset.delTx);
+          renderAll();
+          await saveData();
+        });
+      });
+    }
+
+    function renderCharts() {
+      const isDark = document.documentElement.classList.contains('dark');
+      const textColor = isDark ? '#cbd5e1' : '#334155';
+
+      const income = state.transactions.filter(t => t.type === 'income').reduce((a, b) => a + b.amount, 0);
+      const expense = state.transactions.filter(t => t.type === 'expense').reduce((a, b) => a + b.amount, 0);
+
+      if (barChart) barChart.destroy();
+      barChart = new Chart(document.getElementById('barChart'), {
+        type: 'bar',
+        data: {
+          labels: ['Toplam Gelir', 'Toplam Harcama'],
+          datasets: [{
+            data: [income, expense],
+            backgroundColor: ['#10b981', '#f43f5e'],
+            borderRadius: 8
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            x: { ticks: { color: textColor }, grid: { display: false } },
+            y: { ticks: { color: textColor }, grid: { color: isDark ? '#1e293b' : '#e2e8f0' } }
+          }
+        }
+      });
+
+      const catMap = {};
+      state.transactions.filter(t => t.type === 'expense').forEach(t => {
+        catMap[t.category] = (catMap[t.category] || 0) + t.amount;
+      });
+
+      if (doughnutChart) doughnutChart.destroy();
+      doughnutChart = new Chart(document.getElementById('doughnutChart'), {
+        type: 'doughnut',
+        data: {
+          labels: Object.keys(catMap).length ? Object.keys(catMap) : ['Veri Yok'],
+          datasets: [{
+            data: Object.keys(catMap).length ? Object.values(catMap) : [1],
+            backgroundColor: ['#6366f1', '#f43f5e', '#f59e0b', '#10b981', '#06b6d4', '#a855f7', '#64748b']
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { position: 'bottom', labels: { color: textColor, boxWidth: 12 } } }
+        }
+      });
+    }
+  </script>
+</body>
+</html>
