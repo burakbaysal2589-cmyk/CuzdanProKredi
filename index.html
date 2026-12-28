@@ -51,9 +51,9 @@
         </div>
         <button id="logoutBtn" type="button" class="hidden px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 text-sm">Çıkış Yap</button>
       </div>
-      <form id="authForm" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 mt-4">
-        <input id="authEmail" type="email" required autocomplete="email" placeholder="E-posta adresin" class="px-3 py-2 rounded-lg text-sm bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700" />
-        <input id="authPassword" type="password" required minlength="6" autocomplete="current-password" placeholder="Şifre (en az 6 karakter)" class="px-3 py-2 rounded-lg text-sm bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700" />
+      <form id="authForm" name="cuzdanpro-login" autocomplete="on" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 mt-4">
+        <input id="authEmail" name="username" type="email" required autocomplete="username" placeholder="E-posta adresin" class="px-3 py-2 rounded-lg text-sm bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700" />
+        <input id="authPassword" name="password" type="password" required minlength="6" autocomplete="current-password" placeholder="Şifre (en az 6 karakter)" class="px-3 py-2 rounded-lg text-sm bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700" />
         <button id="loginBtn" type="submit" class="px-3 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-medium">Giriş Yap</button>
         <button id="registerBtn" type="button" class="px-3 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-medium">Hesap Oluştur</button>
       </form>
